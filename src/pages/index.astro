@@ -66,179 +66,173 @@ const projects = [
   title="Wan Najmi, mobile developer"
   description="Wan Najmi builds Android and iOS apps in Flutter and Ionic for retail, insurance and field teams in Malaysia."
 >
-  <div class="page">
-    <header class="masthead">
-      <a class="masthead__name" href="#main">Wan Najmi</a>
-      <nav aria-label="Sections">
-        <ul>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#toolkit">Toolkit</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+  <div class="band band--blue">
+    <div class="page">
+      <header class="masthead">
+        <a class="masthead__name" href="#main">Wan Najmi</a>
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#toolkit">Toolkit</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+    </div>
+  </div>
 
-    <main id="main">
-      <section class="opening row" aria-labelledby="name">
-        <div class="margin">
-          <p>Mobile developer</p>
-          <p>Selangor, Malaysia</p>
-        </div>
-        <div>
-          <h1 id="name">Wan Najmi <em>Izuwan</em></h1>
+  <main id="main">
+    <section class="band band--blue opening" aria-labelledby="name">
+      <div class="page">
+        <h1 id="name" class="misprint">
+          <span>Wan Najmi</span>
+          <span><em>Izuwan</em></span>
+        </h1>
+        <div class="row opening__foot">
+          <div class="margin">
+            <p>Mobile developer</p>
+            <p>Selangor, Malaysia</p>
+          </div>
           <p class="lede">
             I build Android and iOS apps, mostly in Flutter, for retailers,
             insurers and field teams, and see them through to Google Play and
             the App Store.
           </p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="work" aria-labelledby="work-h">
-        <div class="row">
-          <p class="margin margin--label"><span class="folio">1</span>Work</p>
-          <h2 id="work-h">Where I have worked</h2>
+    <section class="section page" id="work" aria-labelledby="work-h">
+      <div class="row">
+        <p class="margin margin--label"><span class="folio">1</span>Work</p>
+        <h2 id="work-h">Where I have worked</h2>
+      </div>
+
+      <article class="job row">
+        <p class="margin">Nov 2025 – now</p>
+        <div>
+          <h3>Cloone Corporation</h3>
+          <p class="job__role">Mobile Application Developer</p>
+          <p class="text">
+            I work on more than 15 production mobile and web apps for Cloone's
+            clients, in Flutter, Ionic with Angular, and Laravel with React. I
+            also make the release builds, take them through TestFlight and
+            store review, and write the architecture and release notes for each
+            project.
+          </p>
+          <dl class="ledger">
+            {
+              clooneWork.map((w) => (
+                <div class="ledger__item">
+                  <dt>
+                    <mark>{w.client}</mark>
+                  </dt>
+                  <dd>{w.what}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
+      </article>
 
-          <article class="job row">
-            <p class="margin">Nov 2025 – now</p>
-            <div>
-            <h3>Cloone Corporation</h3>
-            <p class="job__role">Mobile Application Developer</p>
-            <div class="text">
-              <p>
-                I work on more than 15 production mobile and web apps for
-                Cloone's clients, in Flutter, Ionic with Angular, and Laravel
-                with React. I also make the release builds, take them through
-                TestFlight and store review, and write the architecture and
-                release notes for each project.
-              </p>
-              <dl class="ledger">
-                {
-                  clooneWork.map((w) => (
-                    <>
-                      <dt>{w.client}</dt>
-                      <dd>{w.what}</dd>
-                    </>
-                  ))
-                }
-              </dl>
-            </div>
-            </div>
-          </article>
+      <article class="job row">
+        <p class="margin">Jul 2024 – Sep 2025</p>
+        <div class="text">
+          <h3>OOAK Solutions</h3>
+          <p class="job__role">Software Engineer</p>
+          <p>
+            Built and maintained the Flutter app for a hotel linen management
+            system. RFID scan data arrives through the API, so staff see where
+            linen is in real time.
+          </p>
+          <p>
+            I added guest laundry orders, push notifications and Bluetooth
+            printing, with receipt layouts adapted from the printer SDK's Java
+            samples, and worked with the backend team on the REST APIs that keep
+            the app in step with the back-office system.
+          </p>
+        </div>
+      </article>
 
-          <article class="job row">
-            <p class="margin">Jul 2024 – Sep 2025</p>
-            <div>
-            <h3>OOAK Solutions</h3>
-            <p class="job__role">Software Engineer</p>
-            <div class="text">
-              <p>
-                Built and maintained the Flutter app for a hotel linen
-                management system. RFID scan data arrives through the API, so
-                staff see where linen is in real time.
-              </p>
-              <p>
-                I added guest laundry orders, push notifications and Bluetooth
-                printing, with receipt layouts adapted from the printer SDK's
-                Java samples, and worked with the backend team on the REST APIs
-                that keep the app in step with the back-office system.
-              </p>
-            </div>
-            </div>
-          </article>
-
-          <article class="job row">
+      <div class="row">
+        <span aria-hidden="true"></span>
+        <div class="minor">
+          <article class="job job--minor">
             <p class="margin">Mar – Jun 2024</p>
-            <div>
             <h3>International Islamic University Malaysia</h3>
             <p class="job__role">Software Developer Intern</p>
-            <div class="text">
-              <p>
-                Replaced a paper travel claim process with a web workflow. The
-                first version was in Yii2; I rebuilt it in React with Gatsby. I
-                also wrote the functional requirements spec and mapped the
-                process in swimlane diagrams.
-              </p>
-            </div>
-            </div>
+            <p>
+              Replaced a paper travel claim process with a web workflow. The
+              first version was in Yii2; I rebuilt it in React with Gatsby. I
+              also wrote the functional requirements spec and mapped the process
+              in swimlane diagrams.
+            </p>
           </article>
-
-          <article class="job row">
+          <article class="job job--minor">
             <p class="margin">Sep 2021 – Feb 2022</p>
-            <div>
             <h3>Daikin Malaysia</h3>
             <p class="job__role">IT Specialist Intern</p>
-            <div class="text">
-              <p>
-                Set up and repaired staff laptops, installed CrowdStrike EDR,
-                VPN profiles and BitLocker, and helped run security awareness
-                sessions.
-              </p>
-            </div>
-            </div>
+            <p>
+              Set up and repaired staff laptops, installed CrowdStrike EDR, VPN
+              profiles and BitLocker, and helped run security awareness
+              sessions.
+            </p>
           </article>
-      </section>
+        </div>
+      </div>
+    </section>
 
-      <section class="section row" id="projects" aria-labelledby="projects-h">
-        <p class="margin margin--label"><span class="folio">2</span>Projects</p>
-        <div>
+    <section class="band band--fluoro" id="projects" aria-labelledby="projects-h">
+      <div class="page section section--flush">
+        <div class="row">
+          <p class="margin margin--label"><span class="folio">2</span>Projects</p>
           <h2 id="projects-h">Things I built for myself</h2>
+        </div>
+        <div class="projects">
           {
-            projects.map((p) => (
-              <article class="project text">
+            projects.map((p, i) => (
+              <article class="project">
+                <p class="project__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
                 <h3>{p.name}</h3>
                 <p>{p.what}</p>
                 <p class="project__meta">
-                  <i>Built with</i> {[p.stack, p.when, p.note].filter(Boolean).join(". ")}.
+                  <i>Built with</i>{" "}
+                  {[p.stack, p.when, p.note].filter(Boolean).join(". ")}.
                 </p>
               </article>
             ))
           }
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section row" id="toolkit" aria-labelledby="toolkit-h">
+    <section class="section page" id="toolkit" aria-labelledby="toolkit-h">
+      <div class="row">
         <p class="margin margin--label"><span class="folio">3</span>Toolkit</p>
-        <div class="text index">
-          <h2 id="toolkit-h">What I work with</h2>
-          <p>
-            <b>Mobile.</b> Flutter and Dart, Ionic with Angular, Cordova,
-            Capacitor, PWAs, native Android and iOS builds.
-          </p>
-          <p>
-            <b>State and structure.</b> Riverpod, GetX, Provider, Nylo,
-            offline-first sync queues, staging and production flavors, WebView
-            hybrid apps.
-          </p>
-          <p>
-            <b>Integrations.</b> REST APIs, Firebase, OneSignal, MoEngage, push
-            notifications, deep links, barcode and QR scanning, RFID, Bluetooth
-            printer SDKs, GPS, camera and media upload.
-          </p>
-          <p>
-            <b>Web and backend.</b> Laravel and PHP, React, Next.js,
-            TypeScript, Vite, Yii2, Gatsby, Flask, Node.js.
-          </p>
-          <p>
-            <b>Shipping.</b> Git and GitHub Actions, Postman, PostgreSQL,
-            Android Studio, Xcode, FVM, Google Play Console, App Store Connect,
-            TestFlight.
-          </p>
-          <p>
-            <b>Machine learning.</b> TensorFlow, CNNs, OpenCV, scikit-learn.
-          </p>
-          <p>
-            <b>Languages I speak.</b> Malay (native), English.
-          </p>
+        <h2 id="toolkit-h">What I work with</h2>
+      </div>
+      <div class="row">
+        <span aria-hidden="true"></span>
+        <div class="index">
+          <p><b>Mobile</b> Flutter and Dart, Ionic with Angular, Cordova, Capacitor, PWAs, native Android and iOS builds.</p>
+          <p><b>State and structure</b> Riverpod, GetX, Provider, Nylo, offline-first sync queues, staging and production flavors, WebView hybrid apps.</p>
+          <p><b>Integrations</b> REST APIs, Firebase, OneSignal, MoEngage, push notifications, deep links, barcode and QR scanning, RFID, Bluetooth printer SDKs, GPS, camera and media upload.</p>
+          <p><b>Web and backend</b> Laravel and PHP, React, Next.js, TypeScript, Vite, Yii2, Gatsby, Flask, Node.js.</p>
+          <p><b>Shipping</b> Git and GitHub Actions, Postman, PostgreSQL, Android Studio, Xcode, FVM, Google Play Console, App Store Connect, TestFlight.</p>
+          <p><b>Machine learning</b> TensorFlow, CNNs, OpenCV, scikit-learn.</p>
+          <p><b>Languages I speak</b> Malay (native), English.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section row" id="education" aria-labelledby="education-h">
+    <section class="section section--tight page" id="education" aria-labelledby="education-h">
+      <div class="row">
         <p class="margin margin--label"><span class="folio">4</span>Education</p>
-        <div class="text">
-          <h2 id="education-h">Universiti Teknologi MARA</h2>
+        <div>
+          <h2 id="education-h" class="h2--small">Universiti Teknologi MARA</h2>
           <ul class="schools">
             <li>
               Bachelor of Computer Science (Hons.), Shah Alam
@@ -250,21 +244,25 @@ const projects = [
             </li>
           </ul>
         </div>
-      </section>
-    </main>
-
-    <footer class="closing row" id="contact" aria-labelledby="contact-h">
-      <p class="margin margin--label"><span class="folio">5</span>Contact</p>
-      <div>
-        <h2 id="contact-h">Hiring for mobile work, or need an app built?</h2>
-        <a class="mail" href={`mailto:${email}`}>{email}</a>
-        <p class="elsewhere">
-          Also on <a href={linkedin}>LinkedIn</a> and <a href={github}>GitHub</a>.
-        </p>
-        <p class="colophon">
-          Set in Newsreader. Built with Astro and published on GitHub Pages.
-        </p>
       </div>
-    </footer>
-  </div>
+    </section>
+  </main>
+
+  <footer class="band band--blue closing" id="contact" aria-labelledby="contact-h">
+    <div class="page">
+      <div class="row">
+        <p class="margin margin--label"><span class="folio">5</span>Contact</p>
+        <div>
+          <h2 id="contact-h">Hiring for mobile work, or need an app built?</h2>
+          <a class="mail" href={`mailto:${email}`}>{email}</a>
+          <p class="elsewhere">
+            Also on <a href={linkedin}>LinkedIn</a> and <a href={github}>GitHub</a>.
+          </p>
+        </div>
+      </div>
+      <p class="colophon">
+        Set in Newsreader. Built with Astro and published on GitHub Pages.
+      </p>
+    </div>
+  </footer>
 </Base>
