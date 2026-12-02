@@ -22,9 +22,8 @@
   --warm-fg: #1c1e24;
   --warm-rule: #1c1e24;
 
-  /* Orange ink at full strength: offsets, underlines, highlighter. Never text. */
+  /* Orange ink at full strength: offsets and underlines. Never text. */
   --accent: #e2714b;
-  --highlight: #ec8f6c;
   --num-offset: #34509e;
 
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
@@ -58,7 +57,6 @@
   --warm-fg: #ece6da;
   --warm-rule: #ece6da;
   --accent: #f08a63;
-  --highlight: #8c3f27;
   --num-offset: #6e86e0;
 }
 
@@ -78,8 +76,7 @@
     --warm-fg: #ece6da;
     --warm-rule: #ece6da;
     --accent: #f08a63;
-    --highlight: #8c3f27;
-    --num-offset: #6e86e0;
+      --num-offset: #6e86e0;
   }
 }
 
@@ -158,11 +155,6 @@ a:active {
 
 .skip:focus {
   top: 1rem;
-}
-
-mark {
-  background: none;
-  color: inherit;
 }
 
 /* Frame and bands */
@@ -408,20 +400,13 @@ mark {
   border-top: 1.5px solid var(--rule-strong);
 }
 
+/* Client name: set in the blue ink, like the section headings */
 .ledger dt {
-  font-weight: 620;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.2;
+  color: var(--heading);
   margin-bottom: 0.35rem;
-}
-
-/* Highlighter under the client name, offset like the name above */
-.ledger mark {
-  background-image: linear-gradient(var(--highlight), var(--highlight));
-  background-repeat: no-repeat;
-  background-size: 100% 0.5em;
-  background-position: 0.12em 92%;
-  padding: 0 0.15em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .ledger dd {
