@@ -70,14 +70,17 @@ const projects = [
     <div class="page">
       <header class="masthead">
         <a class="masthead__name" href="#main">Wan Najmi</a>
-        <nav aria-label="Sections">
-          <ul>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#toolkit">Toolkit</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+        <div class="masthead__right">
+          <nav aria-label="Sections">
+            <ul>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#toolkit">Toolkit</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+          <button class="theme-toggle" type="button" hidden>Dark</button>
+        </div>
       </header>
     </div>
   </div>
@@ -183,7 +186,7 @@ const projects = [
       </div>
     </section>
 
-    <section class="band band--fluoro" id="projects" aria-labelledby="projects-h">
+    <section class="band band--warm" id="projects" aria-labelledby="projects-h">
       <div class="page section section--flush">
         <div class="row">
           <p class="margin margin--label"><span class="folio">2</span>Projects</p>

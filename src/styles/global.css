@@ -1,25 +1,86 @@
-/* Riso print: two inks (cobalt, fluoro) on bright paper. See DESIGN.md. */
+/* Riso print, toned down: two inks (blue, orange) on warm paper, plus a
+   night version. See DESIGN.md. */
 
 :root {
   color-scheme: light;
-  --paper: #fbf8f1;
-  --ink: #16181d;
-  --ink-soft: #4a4d55;
-  --cobalt: #2340c8;
-  --fluoro: #ff5a36;
+
+  /* Page (paper) */
+  --page-bg: #f5f0e6;
+  --page-fg: #1c1e24;
+  --page-soft: #51545c;
+  --heading: #34509e;
+  --rule-strong: #1c1e24;
+
+  /* Blue ink block */
+  --blue-bg: #34509e;
+  --blue-fg: #f5f0e6;
+  --blue-soft: #d9def0;
+  --blue-rule: rgba(245, 240, 230, 0.4);
+
+  /* Orange ink block (a tint, not full strength) */
+  --warm-bg: #f3d6c4;
+  --warm-fg: #1c1e24;
+  --warm-rule: #1c1e24;
+
+  /* Orange ink at full strength: offsets, underlines, highlighter. Never text. */
+  --accent: #e2714b;
+  --highlight: #ec8f6c;
+  --num-offset: #34509e;
+
   --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
   --margin-col: 10rem;
   --gap: 3rem;
   --measure: 40rem;
-  --offset: 0.055em;
+  --offset: 0.05em;
 
-  /* Per-surface tokens, overridden by each band */
-  --bg: var(--paper);
-  --fg: var(--ink);
-  --fg-soft: var(--ink-soft);
-  --rule: var(--ink);
-  --focus: var(--cobalt);
-  --link-line: var(--fluoro);
+  /* Current surface, overridden per band */
+  --bg: var(--page-bg);
+  --fg: var(--page-fg);
+  --fg-soft: var(--page-soft);
+  --rule: var(--rule-strong);
+  --focus: var(--heading);
+  --link-line: var(--accent);
+}
+
+/* Night version: deep blue paper, cream ink, the same two inks darkened */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #141925;
+  --page-fg: #ece6da;
+  --page-soft: #b4b0a7;
+  --heading: #a9b8f2;
+  --rule-strong: #ece6da;
+  --blue-bg: #25335f;
+  --blue-fg: #ece6da;
+  --blue-soft: #c3c9e0;
+  --blue-rule: rgba(236, 230, 218, 0.35);
+  --warm-bg: #432a22;
+  --warm-fg: #ece6da;
+  --warm-rule: #ece6da;
+  --accent: #f08a63;
+  --highlight: #8c3f27;
+  --num-offset: #6e86e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page-bg: #141925;
+    --page-fg: #ece6da;
+    --page-soft: #b4b0a7;
+    --heading: #a9b8f2;
+    --rule-strong: #ece6da;
+    --blue-bg: #25335f;
+    --blue-fg: #ece6da;
+    --blue-soft: #c3c9e0;
+    --blue-rule: rgba(236, 230, 218, 0.35);
+    --warm-bg: #432a22;
+    --warm-fg: #ece6da;
+    --warm-rule: #ece6da;
+    --accent: #f08a63;
+    --highlight: #8c3f27;
+    --num-offset: #6e86e0;
+  }
 }
 
 *,
@@ -31,7 +92,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  background: var(--paper);
+  background: var(--page-bg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -42,8 +103,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-bg);
+  color: var(--page-fg);
   font-family: var(--serif);
   font-size: 1.1875rem;
   line-height: 1.55;
@@ -68,16 +129,15 @@ a {
   text-underline-offset: 0.2em;
   text-decoration-color: var(--link-line);
   cursor: pointer;
-  transition: text-decoration-thickness 120ms ease, background-color 120ms ease;
+  transition: text-decoration-thickness 120ms ease;
 }
 
 a:hover {
-  text-decoration-thickness: 0.18em;
+  text-decoration-thickness: 0.16em;
 }
 
 a:active {
-  background: var(--link-line);
-  color: var(--ink);
+  opacity: 0.75;
 }
 
 :focus-visible {
@@ -90,8 +150,8 @@ a:active {
   left: 1rem;
   top: -4rem;
   padding: 0.6rem 0.9rem;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--page-bg);
+  color: var(--page-fg);
   text-decoration: none;
   z-index: 10;
 }
@@ -120,21 +180,20 @@ mark {
 }
 
 .band--blue {
-  --bg: var(--cobalt);
-  --fg: var(--paper);
-  --fg-soft: #dfe3f7;
-  --rule: rgba(251, 248, 241, 0.45);
-  --focus: var(--paper);
-  --link-line: var(--fluoro);
+  --bg: var(--blue-bg);
+  --fg: var(--blue-fg);
+  --fg-soft: var(--blue-soft);
+  --rule: var(--blue-rule);
+  --focus: var(--blue-fg);
 }
 
-.band--fluoro {
-  --bg: var(--fluoro);
-  --fg: var(--ink);
-  --fg-soft: var(--ink);
-  --rule: var(--ink);
-  --focus: var(--ink);
-  --link-line: var(--ink);
+.band--warm {
+  --bg: var(--warm-bg);
+  --fg: var(--warm-fg);
+  --fg-soft: var(--warm-fg);
+  --rule: var(--warm-rule);
+  --focus: var(--warm-fg);
+  --link-line: var(--warm-fg);
 }
 
 /* Masthead */
@@ -142,10 +201,10 @@ mark {
 .masthead {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0 2rem;
-  padding: 0.75rem 0;
+  padding: 0.6rem 0;
   border-bottom: 1px solid var(--rule);
   font-size: 1.05rem;
 }
@@ -158,12 +217,19 @@ mark {
 }
 
 .masthead a:hover {
-  text-decoration-color: var(--fluoro);
+  text-decoration-color: var(--accent);
 }
 
 .masthead__name {
   font-style: italic;
   font-weight: 600;
+}
+
+.masthead__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
 }
 
 .masthead ul {
@@ -172,6 +238,30 @@ mark {
   gap: 0 1.5rem;
   padding: 0;
   list-style: none;
+}
+
+/* Theme toggle: a plain text button, outlined like a stamp */
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  background: transparent;
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--fg);
+}
+
+.theme-toggle:active {
+  background: var(--fg);
+  color: var(--bg);
 }
 
 /* The hanging margin: label column + content column */
@@ -201,11 +291,10 @@ mark {
   font-size: 1.5rem;
   line-height: 1;
   margin-bottom: 0.3rem;
-  color: var(--cobalt);
+  color: var(--heading);
 }
 
-.band--fluoro .folio,
-.band--blue .folio {
+.band .folio {
   color: inherit;
 }
 
@@ -216,17 +305,17 @@ mark {
 /* Opening: the name printed twice, slightly off register */
 
 .opening {
-  padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(3rem, 8vw, 6rem);
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(3rem, 7vw, 5rem);
   overflow: hidden;
 }
 
 .misprint {
-  font-size: clamp(3.6rem, 14.5vw, 12.5rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
-  margin-bottom: clamp(2.25rem, 6vw, 4rem);
-  text-shadow: var(--offset) var(--offset) 0 var(--fluoro);
+  font-size: clamp(3.4rem, 12.5vw, 10.5rem);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+  text-shadow: var(--offset) var(--offset) 0 var(--accent);
 }
 
 .misprint span {
@@ -235,12 +324,12 @@ mark {
 
 .misprint em {
   font-weight: 400;
-  padding-left: clamp(1.5rem, 10vw, 9rem);
+  padding-left: clamp(1.5rem, 9vw, 8rem);
 }
 
 .lede {
-  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
-  line-height: 1.32;
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.35;
   max-width: 36rem;
 }
 
@@ -255,31 +344,31 @@ mark {
 /* Sections on paper */
 
 .section {
-  padding-top: clamp(3rem, 8vw, 6.5rem);
-  padding-bottom: clamp(3rem, 8vw, 6.5rem);
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
 }
 
 .section--tight {
   padding-top: clamp(2rem, 5vw, 3.5rem);
-  border-top: 2px solid var(--ink);
+  border-top: 1.5px solid var(--rule-strong);
 }
 
 .section h2 {
-  font-size: clamp(2.3rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
 }
 
 #work h2,
 #toolkit h2 {
-  color: var(--cobalt);
+  color: var(--heading);
 }
 
 .section .h2--small {
   font-size: clamp(1.6rem, 3vw, 2.1rem);
-  color: var(--ink);
+  color: var(--page-fg);
   margin-bottom: 1.25rem;
 }
 
@@ -290,15 +379,15 @@ mark {
 }
 
 .job h3 {
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 650;
+  font-size: clamp(1.6rem, 3vw, 2.05rem);
+  font-weight: 620;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
 .job__role {
   font-style: italic;
-  color: var(--ink-soft);
+  color: var(--page-soft);
   margin: 0.25rem 0 1rem;
 }
 
@@ -316,19 +405,19 @@ mark {
   gap: 2rem 2.75rem;
   margin-top: 2.25rem;
   padding-top: 2rem;
-  border-top: 2px solid var(--ink);
+  border-top: 1.5px solid var(--rule-strong);
 }
 
 .ledger dt {
-  font-weight: 650;
+  font-weight: 620;
   margin-bottom: 0.35rem;
 }
 
-/* Highlighter: fluoro under the client name, offset like the name above */
+/* Highlighter under the client name, offset like the name above */
 .ledger mark {
-  background-image: linear-gradient(var(--fluoro), var(--fluoro));
+  background-image: linear-gradient(var(--highlight), var(--highlight));
   background-repeat: no-repeat;
-  background-size: 100% 0.55em;
+  background-size: 100% 0.5em;
   background-position: 0.12em 92%;
   padding: 0 0.15em;
   box-decoration-break: clone;
@@ -340,7 +429,7 @@ mark {
   line-height: 1.5;
 }
 
-/* The two internships sit side by side, smaller */
+/* The two internships side by side, smaller */
 
 .minor {
   display: grid;
@@ -365,19 +454,19 @@ mark {
   font-size: 1.0625rem;
 }
 
-/* Projects: a fluoro block, three entries in a row */
+/* Projects: an orange-tint block, three entries in a row */
 
 .section--flush {
-  padding-top: clamp(3rem, 8vw, 6rem);
-  padding-bottom: clamp(3rem, 8vw, 6rem);
+  padding-top: clamp(3rem, 8vw, 5.5rem);
+  padding-bottom: clamp(3rem, 8vw, 5.5rem);
 }
 
 #projects h2 {
-  font-size: clamp(2.3rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.025em;
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 650;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
 }
 
 .projects {
@@ -387,24 +476,23 @@ mark {
 }
 
 .project {
-  border-top: 3px solid var(--ink);
+  border-top: 2px solid var(--rule);
   padding-top: 1rem;
 }
 
 .project .project__num {
-  font-size: clamp(3rem, 6vw, 4.75rem);
+  font-size: clamp(2.75rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--ink);
-  text-shadow: 0.05em 0.05em 0 var(--cobalt);
+  text-shadow: 0.05em 0.05em 0 var(--num-offset);
   font-variant-numeric: lining-nums;
   margin-bottom: 0.75rem;
 }
 
 .project h3 {
-  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
-  font-weight: 650;
+  font-size: clamp(1.5rem, 2.4vw, 1.8rem);
+  font-weight: 620;
   line-height: 1.1;
   margin-bottom: 0.8rem;
 }
@@ -433,7 +521,7 @@ mark {
 .index b {
   display: block;
   font-weight: 700;
-  color: var(--cobalt);
+  color: var(--heading);
 }
 
 /* Education */
@@ -449,19 +537,19 @@ mark {
 
 .schools span {
   display: block;
-  color: var(--ink-soft);
+  color: var(--page-soft);
   font-size: 1rem;
 }
 
 /* Closing */
 
 .closing {
-  padding: clamp(3.5rem, 9vw, 7rem) 0 2rem;
+  padding: clamp(3.5rem, 9vw, 6.5rem) 0 2rem;
 }
 
 .closing h2 {
-  font-size: clamp(2rem, 5vw, 3.6rem);
-  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 650;
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
@@ -470,23 +558,18 @@ mark {
 
 .closing .mail {
   display: inline-block;
-  font-size: clamp(1.4rem, 4.6vw, 3rem);
+  font-size: clamp(1.4rem, 4.4vw, 2.8rem);
   font-style: italic;
   font-weight: 500;
   text-decoration: none;
-  text-shadow: var(--offset) var(--offset) 0 var(--fluoro);
-  border-bottom: 3px solid var(--fluoro);
+  text-shadow: var(--offset) var(--offset) 0 var(--accent);
+  border-bottom: 3px solid var(--accent);
   overflow-wrap: anywhere;
   padding: 0.2rem 0;
 }
 
 .closing .mail:hover {
   border-bottom-width: 6px;
-}
-
-.closing .mail:active {
-  background: none;
-  color: var(--paper);
 }
 
 .elsewhere {
@@ -528,6 +611,20 @@ mark {
 
   .row > span[aria-hidden="true"] {
     display: none;
+  }
+
+  /* Name and toggle share the top line, the section links sit below */
+  .masthead__right {
+    display: contents;
+  }
+
+  .theme-toggle {
+    order: 2;
+  }
+
+  .masthead nav {
+    order: 3;
+    width: 100%;
   }
 
   .margin {

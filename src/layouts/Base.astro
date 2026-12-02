@@ -17,14 +17,50 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <script is:inline>
+      // Apply a saved theme choice before first paint, so the page never flashes.
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    <script>
+      const root = document.documentElement;
+      const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const current = () =>
+        root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+
+      const render = () => {
+        if (!button) return;
+        const next = current() === "dark" ? "light" : "dark";
+        button.textContent = next === "dark" ? "Dark" : "Light";
+        button.setAttribute("aria-label", `Switch to ${next} theme`);
+      };
+
+      if (button) {
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          const next = current() === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem("theme", next);
+          } catch (e) {}
+          render();
+        });
+        systemDark.addEventListener("change", render);
+        render();
+      }
+    </script>
   </body>
 </html>
