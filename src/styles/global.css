@@ -1,0 +1,395 @@
+:root {
+  --paper: #f4efe5;
+  --ink: #1f1c18;
+  --ink-soft: #524c43;
+  --rule: #cdc3b2;
+  --accent: #a3301a;
+  --serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --margin-col: 10.5rem;
+  --gap: 3rem;
+  --measure: 40rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18160f;
+    --ink: #ece5d6;
+    --ink-soft: #b3aa99;
+    --rule: #3d372d;
+    --accent: #ec8a70;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--rule);
+  cursor: pointer;
+  transition: text-decoration-color 120ms ease;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:active {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Page frame */
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+/* Masthead */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+}
+
+.masthead__name {
+  display: inline-block;
+  padding: 0.6rem 0;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.masthead__name:hover {
+  text-decoration: underline;
+}
+
+.masthead nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.masthead nav a {
+  display: inline-block;
+  padding: 0.6rem 0;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.masthead nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+/* The hanging margin: label column + text column. Used by every section. */
+
+.row {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+.margin {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.margin--label {
+  font-style: italic;
+}
+
+.text {
+  max-width: var(--measure);
+}
+
+/* Opening */
+
+.opening {
+  padding: clamp(3.5rem, 10vw, 7.5rem) 0 clamp(3rem, 7vw, 5rem);
+}
+
+.opening h1 {
+  font-size: clamp(3.4rem, 11vw, 8.5rem);
+  font-weight: 340;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.opening h1 em {
+  font-weight: 300;
+}
+
+.opening .lede {
+  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  line-height: 1.35;
+  max-width: 34rem;
+}
+
+.opening .margin p + p {
+  margin-top: 0.35rem;
+}
+
+.opening .margin {
+  align-self: end;
+  padding-bottom: 0.3rem;
+}
+
+/* Sections */
+
+.section {
+  border-top: 1px solid var(--rule);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.section h2 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+
+.folio {
+  display: block;
+  font-variant-numeric: lining-nums;
+}
+
+/* Jobs */
+
+.job + .job {
+  margin-top: 3rem;
+}
+
+.job h3 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.job__role {
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.job p + p {
+  margin-top: 0.8rem;
+}
+
+.ledger {
+  margin-top: 1.5rem;
+}
+
+.ledger dt {
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 1.25rem;
+}
+
+.ledger dd {
+  color: var(--ink);
+}
+
+.ledger dd small {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+/* Own projects: larger titles, stack set as a run-in line */
+
+.project + .project {
+  margin-top: 3.25rem;
+  padding-top: 3.25rem;
+  border-top: 1px dotted var(--rule);
+}
+
+.project h3 {
+  font-size: clamp(1.7rem, 3.4vw, 2.25rem);
+  font-weight: 380;
+  line-height: 1.1;
+  margin-bottom: 0.9rem;
+}
+
+.project__meta {
+  margin-top: 0.9rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.project__meta i {
+  color: var(--ink);
+}
+
+/* Toolkit: index-style run-in paragraphs */
+
+.index p + p {
+  margin-top: 0.9rem;
+}
+
+.index b {
+  font-weight: 600;
+}
+
+/* Education */
+
+.schools li + li {
+  margin-top: 1.25rem;
+}
+
+.schools {
+  padding: 0;
+  list-style: none;
+}
+
+.schools span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+
+/* Closing */
+
+.closing {
+  border-top: 1px solid var(--ink);
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.closing h2 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 340;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.closing .mail {
+  display: inline-block;
+  font-size: clamp(1.35rem, 4.2vw, 2.4rem);
+  font-style: italic;
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0;
+}
+
+.closing .mail:hover {
+  text-decoration-thickness: 2px;
+}
+
+.closing .elsewhere {
+  margin-top: 1.5rem;
+}
+
+.closing .elsewhere a {
+  display: inline-block;
+  padding: 0.7rem 0;
+}
+
+.colophon {
+  margin-top: clamp(3rem, 8vw, 5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* Narrow screens: the margin column moves above its text */
+
+@media (max-width: 760px) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .margin {
+    margin-bottom: 1rem;
+  }
+
+  .opening .margin {
+    order: 2;
+    margin: 2rem 0 0;
+  }
+
+  .section .margin--label {
+    margin-bottom: 0.25rem;
+  }
+
+  .job .margin {
+    margin-bottom: 0.4rem;
+  }
+}

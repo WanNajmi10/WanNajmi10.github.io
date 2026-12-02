@@ -1,0 +1,269 @@
+---
+import Base from "../layouts/Base.astro";
+
+const email = "najmi010801@gmail.com";
+const github = "https://github.com/WanNajmi10";
+
+const clooneWork = [
+  {
+    client: "Tenn Pacific",
+    what: "Offline-first Flutter app (GetX) for field auditors who often work without signal. Every change goes into a local operation queue and syncs when the connection comes back, with idempotent submissions so nothing posts twice. Also bulk offline prefetch, multi-outlet sync, audit checklists and harvest reports exported to PDF.",
+  },
+  {
+    client: "Senheng",
+    what: "Field apps in Flutter: delivery management with offline GPS and delivery sync, V-Care trade-in approvals, and pre-diagnostic and cracked-TV e-forms with dynamic fields, image upload and forced app updates.",
+  },
+  {
+    client: "MPOS Outlet",
+    what: "Frontend work on a point-of-sale PWA (Ionic 6, Angular 15): quotations that account for warranty, cart add-ons, barcode scanning, and payment and loyalty-point flows.",
+  },
+  {
+    client: "LEWIN",
+    what: "Moved the membership app from Ionic to Flutter (Nylo), set up staging and production flavors, and switched push notifications from Firebase to OneSignal.",
+  },
+  {
+    client: "Petsmore",
+    what: "A WooCommerce WebView app with native screens for account, VIP and grooming credit, and a telemarketing app with campaign call lists, WhatsApp and SMS sharing, role-based navigation and CI on GitHub Actions.",
+  },
+  {
+    client: "Insurnet, Abenson, Lionmas, Onking",
+    what: "Upkeep of Ionic and Cordova apps: OneSignal v5 migration, MoEngage, a customer e-signature flow, an environment switcher and R8 minification on Android.",
+  },
+  {
+    client: "Cloone360",
+    what: "Knowledge base, bulk staff import, staff invitations and AI ticket proposals for a multi-tenant helpdesk built on Laravel, React and TypeScript.",
+  },
+  {
+    client: "Across the apps",
+    what: "Rolled the Flutter 3.47.8 / Dart 3.13.7 security upgrade (advisory GHSA-frr6-h895-5pxp) out to 7+ apps, and moved apps to Android 16 (API 36) and the iOS UIScene lifecycle so they keep passing store review.",
+  },
+];
+
+const projects = [
+  {
+    name: "ReceiptIT",
+    what: "A receipt tracker I made for my own spending. Photograph a receipt and Gemini fills in the shop, the items, the prices and the date. Everything stays on the phone, and a monthly view splits spending by category.",
+    stack: "React Native, Expo Router, NativeWind, Zustand with persistence, Gemini API",
+    note: "Private repository",
+  },
+  {
+    name: "Wedding photo wall",
+    what: "Built for my own wedding. Guests open a link, add a photo with their name and a message, and it appears on a live masonry wall that everyone sees. A hidden admin route holds the wedding budget: categories, line items, unpaid dues and a PDF report.",
+    stack: "Flutter web, Supabase (Postgres, Storage, Realtime), fl_chart, pdf",
+    note: "Private repository",
+  },
+  {
+    name: "Lime leaf disease identification",
+    what: "My bachelor's final year project. A convolutional neural network, with OpenCV preprocessing, that identifies lime leaf diseases from a photo uploaded through a simple web page. Meant for early detection on farms.",
+    stack: "Python, TensorFlow, OpenCV",
+    when: "Sep 2023 – Feb 2024",
+  },
+];
+---
+
+<Base
+  title="Wan Najmi, mobile developer"
+  description="Wan Najmi builds Android and iOS apps in Flutter and Ionic for retail, insurance and field teams in Malaysia."
+>
+  <div class="page">
+    <header class="masthead">
+      <a class="masthead__name" href="#main">Wan Najmi</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#toolkit">Toolkit</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="opening row" aria-labelledby="name">
+        <div class="margin">
+          <p>Mobile developer</p>
+          <p>Selangor, Malaysia</p>
+        </div>
+        <div>
+          <h1 id="name">Wan Najmi <em>Izuwan</em></h1>
+          <p class="lede">
+            I build Android and iOS apps, mostly in Flutter, for retailers,
+            insurers and field teams, and see them through to Google Play and
+            the App Store.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-h">
+        <div class="row">
+          <p class="margin margin--label"><span class="folio">1</span>Work</p>
+          <h2 id="work-h">Where I have worked</h2>
+        </div>
+
+          <article class="job row">
+            <p class="margin">Nov 2025 – now</p>
+            <div>
+            <h3>Cloone Corporation</h3>
+            <p class="job__role">Mobile Application Developer</p>
+            <div class="text">
+              <p>
+                I work on more than 15 production mobile and web apps for
+                Cloone's clients, in Flutter, Ionic with Angular, and Laravel
+                with React. I also make the release builds, take them through
+                TestFlight and store review, and write the architecture and
+                release notes for each project.
+              </p>
+              <dl class="ledger">
+                {
+                  clooneWork.map((w) => (
+                    <>
+                      <dt>{w.client}</dt>
+                      <dd>{w.what}</dd>
+                    </>
+                  ))
+                }
+              </dl>
+            </div>
+            </div>
+          </article>
+
+          <article class="job row">
+            <p class="margin">Jul 2024 – Sep 2025</p>
+            <div>
+            <h3>OOAK Solutions</h3>
+            <p class="job__role">Software Engineer</p>
+            <div class="text">
+              <p>
+                Built and maintained the Flutter app for a hotel linen
+                management system. RFID scan data arrives through the API, so
+                staff see where linen is in real time.
+              </p>
+              <p>
+                I added guest laundry orders, push notifications and Bluetooth
+                printing, with receipt layouts adapted from the printer SDK's
+                Java samples, and worked with the backend team on the REST APIs
+                that keep the app in step with the back-office system.
+              </p>
+            </div>
+            </div>
+          </article>
+
+          <article class="job row">
+            <p class="margin">Mar – Jun 2024</p>
+            <div>
+            <h3>International Islamic University Malaysia</h3>
+            <p class="job__role">Software Developer Intern</p>
+            <div class="text">
+              <p>
+                Replaced a paper travel claim process with a web workflow. The
+                first version was in Yii2; I rebuilt it in React with Gatsby. I
+                also wrote the functional requirements spec and mapped the
+                process in swimlane diagrams.
+              </p>
+            </div>
+            </div>
+          </article>
+
+          <article class="job row">
+            <p class="margin">Sep 2021 – Feb 2022</p>
+            <div>
+            <h3>Daikin Malaysia</h3>
+            <p class="job__role">IT Specialist Intern</p>
+            <div class="text">
+              <p>
+                Set up and repaired staff laptops, installed CrowdStrike EDR,
+                VPN profiles and BitLocker, and helped run security awareness
+                sessions.
+              </p>
+            </div>
+            </div>
+          </article>
+      </section>
+
+      <section class="section row" id="projects" aria-labelledby="projects-h">
+        <p class="margin margin--label"><span class="folio">2</span>Projects</p>
+        <div>
+          <h2 id="projects-h">Things I built for myself</h2>
+          {
+            projects.map((p) => (
+              <article class="project text">
+                <h3>{p.name}</h3>
+                <p>{p.what}</p>
+                <p class="project__meta">
+                  <i>Built with</i> {[p.stack, p.when, p.note].filter(Boolean).join(". ")}.
+                </p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="section row" id="toolkit" aria-labelledby="toolkit-h">
+        <p class="margin margin--label"><span class="folio">3</span>Toolkit</p>
+        <div class="text index">
+          <h2 id="toolkit-h">What I work with</h2>
+          <p>
+            <b>Mobile.</b> Flutter and Dart, Ionic with Angular, Cordova,
+            Capacitor, PWAs, native Android and iOS builds.
+          </p>
+          <p>
+            <b>State and structure.</b> Riverpod, GetX, Provider, Nylo,
+            offline-first sync queues, staging and production flavors, WebView
+            hybrid apps.
+          </p>
+          <p>
+            <b>Integrations.</b> REST APIs, Firebase, OneSignal, MoEngage, push
+            notifications, deep links, barcode and QR scanning, RFID, Bluetooth
+            printer SDKs, GPS, camera and media upload.
+          </p>
+          <p>
+            <b>Web and backend.</b> Laravel and PHP, React, Next.js,
+            TypeScript, Vite, Yii2, Gatsby, Flask, Node.js.
+          </p>
+          <p>
+            <b>Shipping.</b> Git and GitHub Actions, Postman, PostgreSQL,
+            Android Studio, Xcode, FVM, Google Play Console, App Store Connect,
+            TestFlight.
+          </p>
+          <p>
+            <b>Machine learning.</b> TensorFlow, CNNs, OpenCV, scikit-learn.
+          </p>
+          <p>
+            <b>Languages I speak.</b> Malay (native), English.
+          </p>
+        </div>
+      </section>
+
+      <section class="section row" id="education" aria-labelledby="education-h">
+        <p class="margin margin--label"><span class="folio">4</span>Education</p>
+        <div class="text">
+          <h2 id="education-h">Universiti Teknologi MARA</h2>
+          <ul class="schools">
+            <li>
+              Bachelor of Computer Science (Hons.), Shah Alam
+              <span>Mar 2022 – Oct 2024, CGPA 3.12</span>
+            </li>
+            <li>
+              Diploma in Computer Science, Kuala Terengganu
+              <span>Jul 2019 – Feb 2022, CGPA 3.36</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="closing row" id="contact" aria-labelledby="contact-h">
+      <p class="margin margin--label"><span class="folio">5</span>Contact</p>
+      <div>
+        <h2 id="contact-h">Hiring for mobile work, or need an app built?</h2>
+        <a class="mail" href={`mailto:${email}`}>{email}</a>
+        <p class="elsewhere">
+          Also on <a href={github}>GitHub</a> as WanNajmi10.
+        </p>
+        <p class="colophon">
+          Set in Newsreader. Built with Astro and published on GitHub Pages.
+        </p>
+      </div>
+    </footer>
+  </div>
+</Base>
